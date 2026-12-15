@@ -43,6 +43,22 @@
                                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                             </columnResizePolicy>
                         </TableView>
+                        <HBox spacing="30.0" styleClass="panel">
+                            <children>
+                                <HBox spacing="8.0">
+                                    <children>
+                                        <Label text="Reparaciones:" />
+                                        <Label fx:id="lblNumReparaciones" styleClass="subtitulo" />
+                                    </children>
+                                </HBox>
+                                <HBox spacing="8.0">
+                                    <children>
+                                        <Label text="Total:" />
+                                        <Label fx:id="lblTotal" styleClass="subtitulo" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </HBox>
                     </children>
                 </VBox>
                 <VBox alignment="TOP_LEFT" prefWidth="330.0" spacing="12.0">

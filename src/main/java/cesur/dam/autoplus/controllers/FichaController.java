@@ -46,6 +46,10 @@ public class FichaController implements Initializable {
     private TextField txtMotivo;
     @FXML
     private TextField txtImporte;
+    @FXML
+    private Label lblNumReparaciones;
+    @FXML
+    private Label lblTotal;
 
     private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -67,6 +71,7 @@ public class FichaController implements Initializable {
         vehiculo.getReparaciones().forEach(reparacion -> tableReparaciones.getItems().add(reparacion));
 
         dpFecha.setValue(LocalDate.now());
+        actualizarTotales();
     }
 
     @FXML
@@ -95,8 +100,17 @@ public class FichaController implements Initializable {
         txtMotivo.clear();
         txtImporte.clear();
         dpFecha.setValue(LocalDate.now());
+        actualizarTotales();
     }
 
+    private void actualizarTotales() {
+        double total = 0;
+        for (Reparacion reparacion : vehiculo.getReparaciones()) {
+            total += reparacion.getImporte();
+        }
+        lblNumReparaciones.setText(String.valueOf(vehiculo.getReparaciones().size()));
+        lblTotal.setText(String.format("%.2f €", total));
+    }
 
     @FXML
     public void volver(ActionEvent actionEvent) {
