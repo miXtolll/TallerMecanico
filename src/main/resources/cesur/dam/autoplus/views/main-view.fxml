@@ -12,6 +12,14 @@
         <VBox spacing="12.0">
             <children>
                 <Label styleClass="titulo" text="Vehículos del taller" />
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="Buscar:" />
+                        <TextField fx:id="txtBuscar" promptText="Matrícula" HBox.hgrow="ALWAYS" />
+                        <Label text="Tipo:" />
+                        <ChoiceBox fx:id="choiceTipo" prefWidth="240.0" />
+                    </children>
+                </HBox>
                 <TableView fx:id="table" VBox.vgrow="ALWAYS">
                     <columns>
                         <TableColumn fx:id="cMatricula" text="Matrícula" />

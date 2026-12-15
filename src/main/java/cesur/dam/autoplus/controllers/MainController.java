@@ -31,7 +31,12 @@ public class MainController implements Initializable {
     private TableColumn<Vehiculo, String> cTipo;
     @FXML
     private TableColumn<Vehiculo, String> cPropietario;
+    @FXML
+    private TextField txtBuscar;
+    @FXML
+    private ChoiceBox<String> choiceTipo;
 
+    private static final String TODOS = "Todos los tipos";
     private ObservableList<Vehiculo> vehiculos;
 
     @Override
@@ -43,10 +48,31 @@ public class MainController implements Initializable {
         vehiculos = (ObservableList<Vehiculo>) AppContext.getInstance().get("vehiculos");
         vehiculos.forEach(vehiculo -> table.getItems().add(vehiculo));
 
+        choiceTipo.getItems().add(TODOS);
+        choiceTipo.getItems().add("Turismo");
+        choiceTipo.getItems().add("Furgoneta");
+        choiceTipo.getItems().add("Moto");
+        choiceTipo.getSelectionModel().selectFirst();
+
+        txtBuscar.textProperty().addListener((observable, oldValue, newValue) -> filtrar());
+        choiceTipo.valueProperty().addListener((observable, oldValue, newValue) -> filtrar());
 
 
     }
 
+    private void filtrar() {
+        String texto = txtBuscar.getText().replace(" ", "").toLowerCase();
+        String tipo = choiceTipo.getValue();
+
+        table.getItems().clear();
+        for (Vehiculo vehiculo : vehiculos) {
+            boolean coincideMatricula = vehiculo.getMatricula().replace(" ", "").toLowerCase().contains(texto);
+            boolean coincideTipo = tipo.equals(TODOS) || vehiculo.getTipo().equals(tipo);
+            if (coincideMatricula && coincideTipo) {
+                table.getItems().add(vehiculo);
+            }
+        }
+    }
 
 
 
