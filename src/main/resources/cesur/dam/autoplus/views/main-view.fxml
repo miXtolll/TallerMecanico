@@ -34,6 +34,7 @@
                     <children>
                         <VBox alignment="BOTTOM_RIGHT" spacing="10.0">
                             <children>
+                                <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminar" text="Eliminar vehículo" />
                             </children>
                         </VBox>
                     </children>

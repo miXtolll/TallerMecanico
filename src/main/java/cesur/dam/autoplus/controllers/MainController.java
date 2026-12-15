@@ -35,6 +35,8 @@ public class MainController implements Initializable {
     private TextField txtBuscar;
     @FXML
     private ChoiceBox<String> choiceTipo;
+    @FXML
+    private Button btnEliminar;
 
     private static final String TODOS = "Todos los tipos";
     private ObservableList<Vehiculo> vehiculos;
@@ -57,6 +59,10 @@ public class MainController implements Initializable {
         txtBuscar.textProperty().addListener((observable, oldValue, newValue) -> filtrar());
         choiceTipo.valueProperty().addListener((observable, oldValue, newValue) -> filtrar());
 
+        btnEliminar.setDisable(true);
+        table.getSelectionModel().selectedItemProperty().addListener((observable, oldSelection, newSelection) -> {
+            btnEliminar.setDisable(newSelection == null);
+        });
 
     }
 
@@ -74,6 +80,19 @@ public class MainController implements Initializable {
         }
     }
 
+    @FXML
+    public void eliminar(ActionEvent actionEvent) {
+        Vehiculo seleccionado = table.getSelectionModel().getSelectedItem();
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setHeaderText("Baja de vehículo");
+        alert.setContentText("¿Quieres eliminar el vehículo " + seleccionado.getMatricula() + " y sus reparaciones?");
+
+        if (alert.showAndWait().get() == ButtonType.OK) {
+            vehiculos.remove(seleccionado);
+            filtrar();
+        }
+    }
 
 
 
