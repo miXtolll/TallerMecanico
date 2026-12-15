@@ -2,6 +2,7 @@ package cesur.dam.autoplus.common;
 
 import cesur.dam.autoplus.AppAutoPlus;
 import cesur.dam.autoplus.controllers.AltaController;
+import cesur.dam.autoplus.controllers.FichaController;
 import cesur.dam.autoplus.controllers.MainController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -24,6 +25,7 @@ public class SceneNavigator {
             switch (fxml) {
                 case "main-view.fxml":  return new MainController();
                 case "alta-view.fxml":  return new AltaController();
+                case "ficha-view.fxml": return new FichaController();
             }
             throw new IllegalArgumentException("Vista no soportada: " + fxml);
         });

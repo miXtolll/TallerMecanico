@@ -39,6 +39,8 @@ public class MainController implements Initializable {
     private Button btnEliminar;
     @FXML
     private Label lblResumen;
+    @FXML
+    private Button btnFicha;
 
     private static final String TODOS = "Todos los tipos";
     private ObservableList<Vehiculo> vehiculos;
@@ -62,8 +64,15 @@ public class MainController implements Initializable {
         choiceTipo.valueProperty().addListener((observable, oldValue, newValue) -> filtrar());
 
         btnEliminar.setDisable(true);
+        btnFicha.setDisable(true);
         table.getSelectionModel().selectedItemProperty().addListener((observable, oldSelection, newSelection) -> {
             btnEliminar.setDisable(newSelection == null);
+            btnFicha.setDisable(newSelection == null);
+        });
+        table.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                abrirFicha(null);
+            }
         });
 
         actualizarResumen();
@@ -128,4 +137,13 @@ public class MainController implements Initializable {
         SceneNavigator.navigateToInjection("alta-view.fxml", "Nuevo vehículo");
     }
 
+    @FXML
+    public void abrirFicha(ActionEvent actionEvent) {
+        Vehiculo seleccionado = table.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            return;
+        }
+        AppContext.getInstance().put("vehiculo", seleccionado);
+        SceneNavigator.navigateToInjection("ficha-view.fxml", "Ficha del vehículo");
+    }
 }
