@@ -1,0 +1,102 @@
+.root-pane {
+    -fx-background-color: #F2F4F7;
+    -fx-text-fill: #212529;
+}
+
+.root-pane .label,
+.root-pane .button,
+.root-pane .text-field,
+.root-pane .choice-box,
+.root-pane .date-picker,
+.root-pane .date-picker .text-field,
+.root-pane .table-view,
+.root-pane .table-cell,
+.root-pane .column-header .label {
+    -fx-font-family: "Arial";
+    -fx-font-size: 14pt;
+}
+
+.root-pane .label {
+    -fx-text-fill: #212529;
+}
+
+.root-pane .titulo {
+    -fx-font-size: 22pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F3A5F;
+}
+
+.root-pane .subtitulo {
+    -fx-font-size: 16pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F3A5F;
+}
+
+.cabecera {
+    -fx-background-color: #1F3A5F;
+    -fx-border-color: transparent transparent #F5B700 transparent;
+    -fx-border-width: 0 0 4 0;
+}
+
+.root-pane .nombre-taller {
+    -fx-font-size: 22pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.root-pane .alumno {
+    -fx-text-fill: white;
+}
+
+.root-pane .button {
+    -fx-background-color: #1F3A5F;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-padding: 8 18 8 18;
+    -fx-cursor: hand;
+}
+
+.root-pane .button:hover {
+    -fx-background-color: #2D5287;
+}
+
+.root-pane .button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.root-pane .button-accion {
+    -fx-background-color: #F5B700;
+    -fx-text-fill: #1F3A5F;
+    -fx-font-weight: bold;
+}
+
+.root-pane .button-accion:hover {
+    -fx-background-color: #FFCB2E;
+}
+
+.root-pane .panel {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #D0D5DD;
+    -fx-border-radius: 8;
+    -fx-padding: 14;
+}
+
+.root-pane .table-view .column-header-background,
+.root-pane .table-view .column-header,
+.root-pane .table-view .filler {
+    -fx-background-color: #1F3A5F;
+}
+
+.root-pane .table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.root-pane .table-row-cell:filled:selected {
+    -fx-background-color: #F5B700;
+}
+
+.root-pane .table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: #212529;
+}

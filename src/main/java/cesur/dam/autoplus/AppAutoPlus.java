@@ -13,6 +13,7 @@ public class AppAutoPlus extends Application {
     @Override
     public void start(Stage stage) {
 
+        stage.getIcons().add(new Image(AppAutoPlus.class.getResourceAsStream("img/logo.png")));
         SceneNavigator.setStage(stage);
         SceneNavigator.navigateToInjection("main-view.fxml", "Taller AutoPlus");
         stage.show();
