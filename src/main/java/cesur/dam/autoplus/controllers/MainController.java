@@ -123,5 +123,9 @@ public class MainController implements Initializable {
         return total;
     }
 
+    @FXML
+    public void nuevoVehiculo(ActionEvent actionEvent) {
+        SceneNavigator.navigateToInjection("alta-view.fxml", "Nuevo vehículo");
+    }
 
 }
