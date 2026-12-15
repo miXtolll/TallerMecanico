@@ -23,10 +23,25 @@ import java.util.ResourceBundle;
 
 public class MainController implements Initializable {
 
+    @FXML
+    private TableView<Vehiculo> table;
+    @FXML
+    private TableColumn<Vehiculo, String> cMatricula;
+    @FXML
+    private TableColumn<Vehiculo, String> cTipo;
+    @FXML
+    private TableColumn<Vehiculo, String> cPropietario;
 
+    private ObservableList<Vehiculo> vehiculos;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        cMatricula.setCellValueFactory(row -> new SimpleStringProperty(row.getValue().getMatricula()));
+        cTipo.setCellValueFactory(row -> new SimpleStringProperty(row.getValue().getTipo()));
+        cPropietario.setCellValueFactory(row -> new SimpleStringProperty(row.getValue().getPropietario()));
+
+        vehiculos = (ObservableList<Vehiculo>) AppContext.getInstance().get("vehiculos");
+        vehiculos.forEach(vehiculo -> table.getItems().add(vehiculo));
 
 
 
