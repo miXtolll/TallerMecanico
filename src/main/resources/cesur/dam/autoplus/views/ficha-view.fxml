@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="680.0" prefWidth="1000.0" styleClass="root-pane" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cesur.dam.autoplus.controllers.FichaController">
+    <top>
+        <fx:include source="header.fxml" />
+    </top>
+    <center>
+        <HBox spacing="20.0">
+            <children>
+                <VBox spacing="12.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label styleClass="titulo" text="Ficha del vehículo" />
+                        <GridPane hgap="14.0" styleClass="panel" vgap="6.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="170.0" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Matrícula" />
+                                <Label fx:id="lblMatricula" GridPane.columnIndex="1" />
+                                <Label text="Tipo" GridPane.rowIndex="1" />
+                                <Label fx:id="lblTipo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <Label text="Matriculación" GridPane.rowIndex="2" />
+                                <Label fx:id="lblFecha" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <Label text="Propietario" GridPane.rowIndex="3" />
+                                <Label fx:id="lblPropietario" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                <Label text="Teléfono" GridPane.rowIndex="4" />
+                                <Label fx:id="lblTelefono" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                            </children>
+                        </GridPane>
+                        <Label styleClass="subtitulo" text="Reparaciones" />
+                        <TableView fx:id="tableReparaciones" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="cFecha" text="Fecha" />
+                                <TableColumn fx:id="cMotivo" text="Motivo" />
+                                <TableColumn fx:id="cImporte" text="Importe" />
+                            </columns>
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                            </columnResizePolicy>
+                        </TableView>
+                    </children>
+                </VBox>
+                <VBox alignment="TOP_LEFT" prefWidth="330.0" spacing="12.0">
+                    <children>
+                        <Label styleClass="subtitulo" text="Nueva reparación" />
+                        <VBox spacing="8.0" styleClass="panel">
+                            <children>
+                                <Label text="Fecha" />
+                                <DatePicker fx:id="dpFecha" />
+                                <Label text="Motivo" />
+                                <TextField fx:id="txtMotivo" />
+                                <Label text="Importe (€)" />
+                                <TextField fx:id="txtImporte" />
+                                <Button mnemonicParsing="false" onAction="#guardarReparacion" styleClass="button-accion" text="+ Guardar" />
+                            </children>
+                        </VBox>
+                        <Button mnemonicParsing="false" onAction="#volver" text="Volver" />
+                    </children>
+                </VBox>
+            </children>
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+        </HBox>
+    </center>
+</BorderPane>
