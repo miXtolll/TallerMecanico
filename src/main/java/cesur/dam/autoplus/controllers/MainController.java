@@ -37,6 +37,8 @@ public class MainController implements Initializable {
     private ChoiceBox<String> choiceTipo;
     @FXML
     private Button btnEliminar;
+    @FXML
+    private Label lblResumen;
 
     private static final String TODOS = "Todos los tipos";
     private ObservableList<Vehiculo> vehiculos;
@@ -64,6 +66,7 @@ public class MainController implements Initializable {
             btnEliminar.setDisable(newSelection == null);
         });
 
+        actualizarResumen();
     }
 
     private void filtrar() {
@@ -91,9 +94,34 @@ public class MainController implements Initializable {
         if (alert.showAndWait().get() == ButtonType.OK) {
             vehiculos.remove(seleccionado);
             filtrar();
+            actualizarResumen();
         }
     }
 
+    private void actualizarResumen() {
+        double facturado = 0;
+        for (Vehiculo vehiculo : vehiculos) {
+            for (Reparacion reparacion : vehiculo.getReparaciones()) {
+                facturado += reparacion.getImporte();
+            }
+        }
+
+        lblResumen.setText("Turismos: " + contar("Turismo")
+                + "    Furgonetas: " + contar("Furgoneta")
+                + "    Motos: " + contar("Moto")
+                + "\nTotal de vehículos: " + vehiculos.size()
+                + "\nTotal facturado: " + String.format("%.2f €", facturado));
+    }
+
+    private int contar(String tipo) {
+        int total = 0;
+        for (Vehiculo vehiculo : vehiculos) {
+            if (vehiculo.getTipo().equals(tipo)) {
+                total++;
+            }
+        }
+        return total;
+    }
 
 
 }
